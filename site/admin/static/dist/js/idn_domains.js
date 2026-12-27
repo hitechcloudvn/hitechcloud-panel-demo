@@ -1,0 +1,1 @@
+function decodeIDNDomains(){typeof punycode>"u"||document.querySelectorAll(".punycode").forEach(t=>{const e=t.textContent.trim();if(e.includes("xn--"))try{const n=punycode.toUnicode(e);n!==e&&(t.textContent=n,t.title||(t.title=e))}catch{}})}window.addEventListener("load",decodeIDNDomains);

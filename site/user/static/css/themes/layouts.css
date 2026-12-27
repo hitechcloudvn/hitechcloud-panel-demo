@@ -1,0 +1,1 @@
+:root[data-theme-layout=compact] #no_margin_for_iframe{font-size:.875rem;line-height:1.25rem}:root[data-theme-layout=compact] #no_margin_for_iframe :is(th,td){padding-top:.375rem;padding-bottom:.375rem}@media (min-width: 1280px){:root[data-theme-layout=boxed] #no_margin_for_iframe{max-width:80rem;margin-inline:auto}}
