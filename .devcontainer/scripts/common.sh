@@ -34,8 +34,23 @@ get_status() { cat "$STATE/status" 2>/dev/null || echo "not-started"; }
 SUDO_DOCKER=""
 docker() { if [ -n "$SUDO_DOCKER" ]; then sudo docker "$@"; else command docker "$@"; fi; }
 
+# Some hosts (GitHub's runners among them) have no legacy iptables nat table,
+# so dockerd started by the docker-in-docker feature exits at once. Switch to
+# the nftables backend and start it again.
+docker_nft_restart() {
+    pgrep -x dockerd >/dev/null && return 0
+    warn "dockerd is not running; starting it again with iptables-nft"
+    sudo update-alternatives --set iptables /usr/sbin/iptables-nft >/dev/null 2>&1 || true
+    sudo update-alternatives --set ip6tables /usr/sbin/ip6tables-nft >/dev/null 2>&1 || true
+    if [ -x /usr/local/share/docker-init.sh ]; then
+        sudo /usr/local/share/docker-init.sh true >/dev/null 2>&1 || true
+    fi
+    pgrep -x dockerd >/dev/null || (sudo nohup dockerd >/tmp/dockerd-nft.log 2>&1 &)
+}
+
 wait_docker() {
-    for _ in $(seq 1 90); do
+    for i in $(seq 1 90); do
+        [ "$i" = 10 ] && docker_nft_restart
         command docker info >/dev/null 2>&1 && return 0
         if sudo -n docker info >/dev/null 2>&1; then SUDO_DOCKER=1; return 0; fi
         sleep 2
@@ -45,7 +60,7 @@ wait_docker() {
     ls -l /var/run/docker.sock >&2 2>&1 || true
     id >&2
     pgrep -a dockerd >&2 || warn "dockerd is not running"
-    sudo tail -n 40 /tmp/dockerd.log >&2 2>/dev/null || true
+    sudo grep -hiE 'level=(error|fatal)|failed to start' /tmp/dockerd.log /tmp/dockerd-nft.log >&2 2>/dev/null || true
     return 1
 }
 
