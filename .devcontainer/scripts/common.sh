@@ -29,12 +29,23 @@ state_init() {
 set_status() { printf '%s\n' "$1" > "$STATE/status"; }
 get_status() { cat "$STATE/status" 2>/dev/null || echo "not-started"; }
 
+# Docker inside the Codespace (the docker-in-docker feature); through sudo
+# when the socket is not open to this user yet.
+SUDO_DOCKER=""
+docker() { if [ -n "$SUDO_DOCKER" ]; then sudo docker "$@"; else command docker "$@"; fi; }
+
 wait_docker() {
-    for _ in $(seq 1 60); do
-        docker info >/dev/null 2>&1 && return 0
+    for _ in $(seq 1 90); do
+        command docker info >/dev/null 2>&1 && return 0
+        if sudo -n docker info >/dev/null 2>&1; then SUDO_DOCKER=1; return 0; fi
         sleep 2
     done
     warn "Docker in the Codespace did not start."
+    command docker info 2>&1 | tail -5 >&2 || true
+    ls -l /var/run/docker.sock >&2 2>&1 || true
+    id >&2
+    pgrep -a dockerd >&2 || warn "dockerd is not running"
+    sudo tail -n 40 /tmp/dockerd.log >&2 2>/dev/null || true
     return 1
 }
 
