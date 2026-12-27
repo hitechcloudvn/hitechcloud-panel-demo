@@ -1,0 +1,19 @@
+{
+  "name": "HiTechCloud Panel demo",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": { "moby": true }
+  },
+  "hostRequirements": { "cpus": 4, "memory": "8gb", "storage": "32gb" },
+  "forwardPorts": [2083, 2087],
+  "portsAttributes": {
+    "2083": { "label": "HiTechCloud Panel (người dùng)", "protocol": "https", "onAutoForward": "notify" },
+    "2087": { "label": "HiTechAdmin (quản trị)", "protocol": "https", "onAutoForward": "notify" }
+  },
+  "postCreateCommand": "bash .devcontainer/scripts/setup.sh",
+  "postStartCommand": "bash .devcontainer/scripts/start.sh",
+  "postAttachCommand": "bash .devcontainer/scripts/info.sh",
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md"] }
+  }
+}

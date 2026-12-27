@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo HiTechCloud Panel</title>
+<meta name="description" content="Dùng thử HiTechCloud Panel và HiTechAdmin ngay trên trình duyệt, dữ liệu giả lập.">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:#f8fafc;--card:#fff;--fg:#0f172a;--mute:#475569;--line:#e2e8f0;--acc:#1d4ed8;--warn-bg:#fffbeb;--warn:#78350f}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1120;--card:#111827;--fg:#f1f5f9;--mute:#94a3b8;--line:#1f2937;--acc:#60a5fa;--warn-bg:#3b2a07;--warn:#fde68a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:960px;margin:0 auto;padding:48px 20px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.2;margin:0 0 8px}p.lead{color:var(--mute);margin:0 0 24px}
+.note{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 14px;margin-bottom:28px;font-size:14px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card h2{margin:0;font-size:20px}.card p{margin:0;color:var(--mute);font-size:15px}
+.btn{display:inline-block;margin-top:auto;padding:10px 16px;border-radius:9px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;text-align:center}
+.btn.alt{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.btn:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+code{font-size:14px}footer{margin-top:36px;color:var(--mute);font-size:14px}a{color:var(--acc)}
+.en{margin-top:40px;border-top:1px solid var(--line);padding-top:20px;color:var(--mute);font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<h1>Dùng thử HiTechCloud Panel</h1>
+<p class="lead">Bảng điều khiển hosting cho máy chủ Linux. Chọn một cách dùng thử, không cần cài đặt.</p>
+<div class="note">Bản demo, dữ liệu giả lập. Đăng nhập bằng <code>demo</code> / <code>demo</code>. Mọi thay đổi chỉ lưu trên trình duyệt của bạn và xoá được bằng nút "Đặt lại demo".</div>
+<div class="grid">
+  <section class="card">
+    <h2>HiTechCloud Panel</h2>
+    <p>Giao diện khách hàng: website, tên miền, DNS, email, cơ sở dữ liệu, sao lưu, thống kê.</p>
+    <a class="btn" href="/user/">Mở bảng điều khiển</a>
+  </section>
+  <section class="card">
+    <h2>HiTechAdmin</h2>
+    <p>Giao diện quản trị máy chủ: tài khoản, gói dịch vụ, tên miền, dịch vụ, bảo mật, cài đặt.</p>
+    <a class="btn" href="/admin/">Mở trang quản trị</a>
+  </section>
+  <section class="card">
+    <h2>Máy chủ thật trong Codespaces</h2>
+    <p>Cài bản build công khai vào một GitHub Codespace của chính bạn (tính vào hạn mức Codespaces của tài khoản bạn).</p>
+    <a class="btn alt" href="https://codespaces.new/hitechcloudvn/hitechcloud-panel-demo?quickstart=1" rel="noopener">Mở trong GitHub Codespaces</a>
+  </section>
+</div>
+<div class="en">
+<strong>English.</strong> A demo with simulated data. Sign in with <code>demo</code> / <code>demo</code>.
+<a href="/user/en/">User panel</a> · <a href="/admin/en/">Admin panel</a> ·
+<a href="https://codespaces.new/hitechcloudvn/hitechcloud-panel-demo?quickstart=1" rel="noopener">Open in GitHub Codespaces</a>
+</div>
+<footer>© HiTechCloud · <a href="https://panel.hitechcloud.vn">panel.hitechcloud.vn</a></footer>
+</main>
+</body>
+</html>

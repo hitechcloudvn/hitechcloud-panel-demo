@@ -1,0 +1,47 @@
+name: Pages
+
+# Serves site/ at https://demo.panel.hitechcloud.vn. site/user, site/admin and
+# site/demo-assets are the built demo, committed by the panel's build; the
+# rest of site/ is edited here.
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Only built files are published
+        run: |
+          set -euo pipefail
+          bad=$(find site -type f \( -name '*.map' -o -name '*.rs' -o -name '*.py' -o -name '*.php' -o -name '*.go' -o -name '*.ts' -o -name '*.tsx' \) | head -20)
+          if [ -n "$bad" ]; then echo "::error::not a built file:"; echo "$bad"; exit 1; fi
+          if grep -rIl 'sourceMappingURL' site | head -5 | grep -q .; then echo "::error::source map reference in site/"; exit 1; fi
+          test -s site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,45 @@
+name: Dev container
+
+# Builds the Codespaces dev container and runs its smoke test inside it
+# (.devcontainer/scripts/smoke.sh): Docker in Docker, the systemd host the
+# panel is installed on, the signed release lookup. A manual run with
+# "install" also installs the panel once and checks both ports answer, then
+# everything is removed with the runner. Nothing keeps running.
+
+on:
+  pull_request:
+    paths: ['.devcontainer/**', '.github/workflows/devcontainer.yml']
+  push:
+    branches: [main]
+    paths: ['.devcontainer/**', '.github/workflows/devcontainer.yml']
+  workflow_dispatch:
+    inputs:
+      install:
+        description: 'Also install the panel from the newest release'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: devcontainer-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the dev container and run the smoke test in it
+        uses: devcontainers/ci@v0.3
+        env:
+          HC_DEMO_INSTALL: ${{ inputs.install && '1' || '0' }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          push: never
+          env: |
+            HC_DEMO_INSTALL
+            GITHUB_TOKEN
+          runCmd: bash .devcontainer/scripts/smoke.sh
