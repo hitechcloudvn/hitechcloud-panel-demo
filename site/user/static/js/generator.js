@@ -1,1 +1,1 @@
-function generateString(e){const t="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";let n="";for(let r=0;r<e;r++){const o=Math.floor(Math.random()*t.length);n+=t.charAt(o)}return n}
+function generateString(o){const t="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";let e="";for(let r=0;r<o;r++){const a=4294967296-4294967296%t.length,n=new Uint32Array(1);do crypto.getRandomValues(n);while(n[0]>=a);const c=n[0]%t.length;e+=t.charAt(c)}return e}
