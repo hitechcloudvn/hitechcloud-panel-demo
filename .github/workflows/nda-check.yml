@@ -1,0 +1,35 @@
+name: NDA check
+
+# Everything in this repository is public (site/ is what Pages serves). The
+# words that may not appear in it come from the NDA_PATTERN secret only and
+# are never written here; a hit prints file names, never the match.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  nda:
+    name: NDA check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan the tree
+        env:
+          NDA_PATTERN: ${{ secrets.NDA_PATTERN }}
+        run: |
+          set -uo pipefail
+          if [ -z "${NDA_PATTERN:-}" ]; then
+            echo "::notice::NDA_PATTERN is not available to this run (a fork's pull request); check skipped"
+            exit 0
+          fi
+          if git grep -lIiE -e "$NDA_PATTERN"; then
+            echo "::error::the files above match the NDA pattern"
+            exit 1
+          fi
+          echo "NDA check clean: $(git ls-files | wc -l) files"
